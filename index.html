@@ -29,6 +29,17 @@
         <div class="home-eyebrow">DOBRODOŠLI U MUZEJ BEZ DODIRA</div>
         <h1 id="homeHeading">Odaberite<br/><em>izložbu.</em></h1>
         <p class="home-intro">Istražite umjetnost kroz odabrane zbirke. Podignite otvoreni dlan za pomicanje pokazivača, a zatvorite šaku za odabir.</p>
+        <aside class="home-gesture-guide" aria-label="Kratke upute za upravljanje gestama">
+          <div class="home-gesture-guide-title">UPUTE ZA KORIŠTENJE</div>
+          <div class="home-gesture-guide-grid">
+            <p><span aria-hidden="true">👈 👉</span><strong>LISTANJE DJELA</strong><small>Pokazivanje lijevo ili desno: prethodno / sljedeće djelo</small></p>
+            <p><span aria-hidden="true">✋</span><strong>POMAKNI POKAZIVAČ</strong><small>Otvoreni dlan: pomaknite pokazivač</small></p>
+            <p><span aria-hidden="true">✊</span><strong>ODABERI</strong><small>Zatvorena šaka: odaberite gumb</small></p>
+            <p><span class="open-gesture" aria-hidden="true"><b>✋</b><i>←→</i><b>✋</b></span><strong>OTVORI INFO</strong><small>Otvori info: dlanovi prema kameri, zajedno pa razmaknuti</small></p>
+            <p><span class="close-gesture" aria-hidden="true"><i>→</i><b>✋✋</b><i>←</i></span><strong>ZATVORI INFO</strong><small>Zatvori info: dlanovi prema kameri, razmaknuti pa zajedno</small></p>
+            <p><span aria-hidden="true">🤏</span><strong>POMAKNI SADRŽAJ</strong><small>Pinch: palac i kažiprst spojeni; povucite za pomicanje</small></p>
+          </div>
+        </aside>
         <div id="exhibitionGrid" class="exhibition-grid" aria-label="Izložbe"></div>
         <button id="allWorksButton" class="all-works-button" type="button">PREGLEDAJTE SVA DJELA <span aria-hidden="true">→</span></button>
       </div>
@@ -49,13 +60,13 @@
           <button class="nav-button" id="nextButton" type="button" aria-label="Sljedeće umjetničko djelo" title="Sljedeće djelo"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </div>
         <aside class="gesture-guide" aria-label="Upute za upravljanje gestama">
-          <div class="gesture-guide-title">PODIGNITE RUKU ZA GESTE</div>
-          <p><span aria-hidden="true">👈👉</span><span>Prethodno / sljedeće djelo</span></p>
+          <div class="gesture-guide-title">UPUTE ZA KORIŠTENJE</div>
+          <p><span aria-hidden="true">👈 👉</span><span>Pokazivanje lijevo ili desno: prethodno / sljedeće djelo</span></p>
           <p><span aria-hidden="true">✋</span><span>Otvoreni dlan: pomaknite pokazivač</span></p>
           <p><span aria-hidden="true">✊</span><span>Zatvorena šaka: odaberite gumb</span></p>
-          <p><span class="gesture-guide-icon gesture-guide-palms" aria-hidden="true"><span>✋</span><svg viewBox="0 0 24 12"><path d="M12 6H1m4-4L1 6l4 4M12 6h11m-4-4 4 4-4 4"/></svg><span>✋</span></span><span><strong>Otvori info:</strong> dlanovi prema kameri, spoji → razmakni</span></p>
-          <p><span class="gesture-guide-icon gesture-guide-palms" aria-hidden="true"><span>✋</span><svg viewBox="0 0 24 12"><path d="M1 6h11m-4-4 4 4-4 4M23 6H12m4-4-4 4 4 4"/></svg><span>✋</span></span><span><strong>Zatvori info:</strong> dlanovi prema kameri, razmakni → spoji</span></p>
-          <p><span aria-hidden="true">🤏</span><span>Palac i kažiprst: povucite za pomicanje</span></p>
+          <p><span class="gesture-guide-icon gesture-guide-open" aria-hidden="true"><b>✋</b><i>←→</i><b>✋</b></span><span>Otvori info: dlanovi prema kameri, zajedno pa razmaknuti</span></p>
+          <p><span class="gesture-guide-icon gesture-guide-close" aria-hidden="true"><i>→</i><b>✋✋</b><i>←</i></span><span>Zatvori info: dlanovi prema kameri, razmaknuti pa zajedno</span></p>
+          <p><span aria-hidden="true">🤏</span><span>Pinch: palac i kažiprst spojeni; povucite za pomicanje</span></p>
         </aside>
       </div>
     </section>
@@ -82,7 +93,7 @@
       <div class="panel-header"><span>POGLED IZA SLIKE</span><button id="closeInfoButton" class="panel-close" type="button" aria-label="Zatvori informacije">✕</button></div>
       <div class="panel-inner"><div class="panel-kicker" id="infoStyle">POSTIMPRESIONIZAM</div><h2 id="infoHeading">Spavaća soba</h2><div id="infoArtist" class="panel-author">Vincent van Gogh · 1889.</div><div class="panel-rule"></div><p id="infoDescription" class="panel-description"></p><section class="visual-description" aria-labelledby="visualDescriptionHeading"><h3 id="visualDescriptionHeading">OPIS SLIKE</h3><p id="infoVisualDescription"></p></section><div class="panel-facts"><span>ZBIRKA</span><strong id="infoMuseum">Art Institute of Chicago</strong></div><a id="infoSource" href="#" target="_blank" rel="noopener noreferrer" class="source-link">IZVOR REPRODUKCIJE ↗</a></div>
       <button id="continueButton" class="panel-continue" type="button">NASTAVI RAZGLEDAVANJE <span aria-hidden="true">→</span></button>
-      <div class="panel-hint">✋ POMAKNITE POKAZIVAČ · ✊ ODABERITE</div>
+      <div class="panel-hint"><span aria-hidden="true"><i>→</i><b>✋✋</b><i>←</i></span> ZATVORI INFO · ✋ POMAKNITE · ✊ ODABERITE</div>
     </aside>
 
     <div id="appNotice" class="app-notice" role="status" aria-live="polite"></div>

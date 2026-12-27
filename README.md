@@ -25,13 +25,13 @@ Na Windowsima može funkcionirati `py -m http.server 8000`. Server služi isklju
 | Demo | ← | Prethodna slika |
 | Demo | I | Otvori / zatvori informacije |
 | Demo | Escape | Zatvori informacije / postavke |
-| Geste | Otvoreni dlan | Pomicanje pokazivača |
-| Geste | Zatvorena šaka | Klik na označeni gumb |
-| Geste | Pokazivanje ulijevo | Prethodno umjetničko djelo |
-| Geste | Pokazivanje udesno | Sljedeće umjetničko djelo |
-| Geste | Dlanovi prema kameri, zajedno pa razmaknuti | Otvorite informacije o djelu |
-| Geste | Dlanovi prema kameri, razmaknuti pa zajedno | Zatvorite informacije o djelu |
-| Geste | Palac i kažiprst spojeni (pinch) | Povucite gore/dolje za pomicanje izložbi ili informacija |
+| Geste | `✋` - Otvoreni dlan | Pomicanje pokazivača |
+| Geste | `✊` - Zatvorena šaka | Klik na označeni gumb |
+| Geste | `👈` - Pokazivanje ulijevo | Prethodno umjetničko djelo |
+| Geste | `👉` - Pokazivanje udesno | Sljedeće umjetničko djelo |
+| Geste | `✋←→✋` - Dlanovi prema kameri, zajedno pa razmaknuti | Otvorite informacije o djelu |
+| Geste | `→✋✋←` - Dlanovi prema kameri, razmaknuti pa zajedno | Zatvorite informacije o djelu |
+| Geste | `🤏` - Palac i kažiprst spojeni (pinch) | Povucite gore/dolje za pomicanje izložbi ili informacija |
 
 Početni zaslon nudi izložbe **Impresionizam i nasljednici**, **Barok**, **Japanska grafika** i **Bečka secesija**, uz mogućnost pregleda svih djela. Pregled kamere ostaje vidljiv i na početnom zaslonu. Kamera se automatski pokreće pri otvaranju aplikacije i preglednik će zatražiti dopuštenje. Dok je aktivna, ne može se isključiti iz sučelja. Ako kamera nije dostupna ili je dopuštenje odbijeno, galerija ostaje u demo načinu rada; kameru možete pokušati uključiti gumbom gore desno. Gumb s postavkama otvara debug, a drugi gumb uključuje fullscreen.
 
