@@ -76,17 +76,3 @@ Pouzdanost na 2 m ovisi o optici, vidnom polju, rasvjeti i uređaju. Rad s konkr
 ## Prava i izvori umjetničkih djela
 
 Svaka izložba sadrži 10 javnodomenskih djela. Naslovne slike početnog zaslona koriste odabrane reprodukcije iz odgovarajućih zbirki; nisu generičke demo ilustracije. Poveznica do zapisa reprodukcije dostupna je u panelu s informacijama. Izvorne reprodukcije učitavaju se putem interneta; ako određeni URL nije dostupan, galerija prikazuje označenu offline demo ilustraciju.
-
-## Napomene o prototipu
-
-- Praćenje detektira do dvije ruke i bira podignutu ruku za upravljanje.
-- Geste se moraju stabilno prepoznati prije aktivacije, a zatim vrijedi kratki cooldown.
-- Otvoreni dlan pomiče pokazivač, šaka aktivira označenu kontrolu, a pinch povlači trenutno označeni scrollable sadržaj.
-- Geste se prepoznaju samo kada je dlan u gornjih 62 % kadra.
-- Krug oko praćene ruke vizualizira napredak prepoznavanja geste.
-- U slučaju odbijene kamere aplikacija automatski ostaje u demo načinu rada.
-- Pojedini pragovi ovise o stvarnim uvjetima u muzeju i namjerno su podesivi.
-
-## Provjera gesti
-
-Ako je instaliran Node.js, pokrenite `node src/gesture.test.mjs` za provjeru klasifikacije gesti i filtriranja ponovljenih aktivacija.
