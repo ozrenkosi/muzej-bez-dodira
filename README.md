@@ -23,7 +23,7 @@ Na Windowsima može funkcionirati `py -m http.server 8000`. Server služi isklju
 | --- | --- | --- |
 | Demo | → | Sljedeća slika |
 | Demo | ← | Prethodna slika |
-| Demo | I | Otvori / zatvori informacije |
+| Demo | i | Otvori / zatvori informacije |
 | Demo | Escape | Zatvori informacije / postavke |
 | Geste | `✋` - Otvoreni dlan | Pomicanje pokazivača |
 | Geste | `✊` - Zatvorena šaka | Klik na označeni gumb |
