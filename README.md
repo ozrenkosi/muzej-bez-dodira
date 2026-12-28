@@ -2,20 +2,19 @@
 
 Interaktivna web-galerija za muzeje s upravljanjem gestama ispred web-kamere. Sučelje je na hrvatskom jeziku i optimizirano za Full HD ili 4K ekran te korisnika na udaljenosti oko 2 metra.
 
+
 ## Demo
 
 Live demo dostupan na linku:  
 [ozrenkosi.github.io/muzej-bez-dodira/](https://ozrenkosi.github.io/muzej-bez-dodira/)
 
-## Pokretanje u 3 koraka (bez instalacije paketa)
+## Pokretanje u 3 koraka
 
 1. Raspakirajte cijeli ZIP.
 2. U terminalu otvorite mapu projekta.
 3. Pokrenite `python3 -m http.server 8000` i otvorite **http://localhost:8000** u web-pregledniku.
 
-Na Windowsima može funkcionirati `py -m http.server 8000`. Server služi isključivo za posluživanje statičnih datoteka i nema backend za prikupljanje podataka.
-
-**Alternativno: Pokretanje u VS Codeu pomoću Live Servera:**
+### Alternativno: Pokretanje u VS Codeu pomoću Live Servera:
 
 1. Otvorite mapu projekta u VS Codeu.
 2. Instalirajte proširenje **Live Server** (Ritwick Dey), ako već nije instalirano.
