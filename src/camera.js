@@ -5,6 +5,7 @@ const VERSION='1.2.3';
 const CDN=`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}`;
 const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const POSE_MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const POSE_INFERENCE_INTERVAL=1000/3;
 export class CameraTracker {
   constructor(video,onHand,onStatus){this.video=video;this.onHand=onHand;this.onStatus=onStatus;this.running=false;this.landmarker=null;this.poseLandmarker=null;this.stream=null;this.raf=null;this.lastVideoTime=-1;this.lastInference=0;this.lastPoseInference=0;this.lastPoseSeen=0;this.detectionZone=null;}
   async start(){
@@ -42,7 +43,7 @@ export class CameraTracker {
     if(this.video.readyState>=2 && this.video.currentTime!==this.lastVideoTime && t-this.lastInference>30){
       this.lastVideoTime=this.video.currentTime;this.lastInference=t;
       try{
-        if(t-this.lastPoseInference>=1000){
+        if(t-this.lastPoseInference>=POSE_INFERENCE_INTERVAL){
           this.lastPoseInference=t;
           try{
             const pose=this.poseLandmarker.detectForVideo(this.video,t).landmarks?.[0];
