@@ -2,6 +2,11 @@
 
 Interaktivna web-galerija za muzeje s upravljanjem gestama ispred web-kamere. Sučelje je na hrvatskom jeziku i optimizirano za Full HD ili 4K ekran te korisnika na udaljenosti oko 2 metra.
 
+## Demo
+
+Live demo dostupan na linku:  
+[ozrenkosi.github.io/muzej-bez-dodira/](https://ozrenkosi.github.io/muzej-bez-dodira/)
+
 ## Pokretanje u 3 koraka (bez instalacije paketa)
 
 1. Raspakirajte cijeli ZIP.
