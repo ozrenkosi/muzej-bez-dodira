@@ -1,5 +1,6 @@
 import {artworks,exhibitions} from './artworks.js';
 import {extractHand,GestureEngine} from './gesture.js';
+import {mapHandToDetectionZone} from './detection-zone.js';
 import {getAimPoint} from './aim-assist.js';
 import {CameraTracker} from './camera.js';
 import {Effects} from './effects.js';
@@ -177,7 +178,7 @@ function updateHandUI(data){
   if(!data.seen){
     ui.cursor.classList.remove('visible');
     clearHoveredTarget();state.lastPinchY=null;
-    setSensor('searching','PODIGNITE RUKU ZA POČETAK');
+    setSensor('searching','POMAKNITE RUKU UNUTAR OZNAČENE ZONE');
     return;
   }
   state.lastHandSeen=performance.now();ui.idle.classList.remove('show');
@@ -218,12 +219,22 @@ function clearHandHighlight(){
   const context=ui.handHighlight.getContext('2d');
   context.clearRect(0,0,ui.handHighlight.width,ui.handHighlight.height);
 }
-function drawHandHighlight(landmarks){
+function drawHandHighlight(landmarks,zone){
   const canvas=ui.handHighlight;
   const context=canvas.getContext('2d');
   const width=canvas.clientWidth,height=canvas.clientHeight;
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
   context.clearRect(0,0,width,height);
+  if(zone){
+    context.fillStyle='rgba(10,12,10,.48)';
+    context.fillRect(0,0,width,zone.top*height);
+    context.fillRect(0,zone.bottom*height,width,(1-zone.bottom)*height);
+    context.fillRect(0,zone.top*height,zone.left*width,(zone.bottom-zone.top)*height);
+    context.fillRect(zone.right*width,zone.top*height,(1-zone.right)*width,(zone.bottom-zone.top)*height);
+    context.strokeStyle='rgba(212,188,137,.95)';
+    context.lineWidth=2;
+    context.strokeRect(zone.left*width,zone.top*height,(zone.right-zone.left)*width,(zone.bottom-zone.top)*height);
+  }
   if(!landmarks?.length)return;
   context.strokeStyle='rgba(151,235,174,.9)';
   context.lineWidth=2;
@@ -241,10 +252,13 @@ function drawHandHighlight(landmarks){
     context.fill();
   }
 }
-const tracker=new CameraTracker($('cameraVideo'),(hands,t)=>{
-  const candidates=(hands||[]).map(landmarks=>({landmarks,hand:extractHand(landmarks)})).filter(candidate=>candidate.hand);
-  const selected=candidates.find(candidate=>candidate.hand.raised)||candidates[0]||null;
-  drawHandHighlight(selected?.landmarks||null);
+const tracker=new CameraTracker($('cameraVideo'),(hands,t,zone)=>{
+  const candidates=(hands||[]).map(landmarks=>{
+    const detected=extractHand(landmarks);
+    return {landmarks,hand:mapHandToDetectionZone(detected,zone)};
+  }).filter(candidate=>candidate.hand);
+  const selected=candidates[0]||null;
+  drawHandHighlight(selected?.landmarks||null,zone);
   gestureEngine.update(selected?.hand||null,t,candidates.map(candidate=>candidate.hand),!$('gallery').hidden);
 },status=>{
   setSensor('searching',status.toLocaleUpperCase('hr'));
@@ -252,7 +266,7 @@ const tracker=new CameraTracker($('cameraVideo'),(hands,t)=>{
 async function startCamera(){
   if(state.mode==='gesture')return;
   state.mode='gesture';syncModeUI();gestureEngine.reset();setSensor('searching','POVEZUJEM KAMERU…');
-  try{await tracker.start();if(state.mode!=='gesture'){tracker.stop();return;}state.lastHandSeen=performance.now();showNotice('Kamera je uključena. Stanite oko 2 metra od ekrana i podignite otvoreni dlan.',4200);}
+  try{await tracker.start();if(state.mode!=='gesture'){tracker.stop();return;}state.lastHandSeen=performance.now();showNotice('Kamera je uključena. Stanite oko 2 metra od ekrana i držite ruke unutar označene zone.',4200);}
   catch(error){console.error(error);state.mode='demo';tracker.stop();gestureEngine.reset();ui.cursor.classList.remove('visible');setSensor('','DEMO NAČIN RADA');syncModeUI();showNotice('Kamera nije dostupna ili model nije učitan. '+(error?.message||'Provjerite dopuštenja i internetsku vezu.'),8500);}
 }
 function checkIdle(){

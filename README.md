@@ -35,13 +35,13 @@ Na Windowsima može funkcionirati `py -m http.server 8000`. Server služi isklju
 
 Početni zaslon nudi izložbe **Impresionizam i nasljednici**, **Barok**, **Japanska grafika** i **Bečka secesija**, uz mogućnost pregleda svih djela. Pregled kamere ostaje vidljiv i na početnom zaslonu. Kamera se automatski pokreće pri otvaranju aplikacije i preglednik će zatražiti dopuštenje. Dok je aktivna, ne može se isključiti iz sučelja. Ako kamera nije dostupna ili je dopuštenje odbijeno, galerija ostaje u demo načinu rada; kameru možete pokušati uključiti gumbom gore desno. Gumb s postavkama otvara debug, a drugi gumb uključuje fullscreen.
 
-Za upravljanje pokazivačem podignite otvoreni dlan i pomičite ga po kadru. Zadržite zatvorenu šaku kratko kako biste kliknuli kontrolu ispod pokazivača. Lijevo/desno pokazivanje i dalje mijenja djelo. Za otvaranje ili zatvaranje informacija držite oba dlana okrenuta prema kameri te ih spojite ili razmaknite. Za pomicanje izložbi ili dugog teksta informacija spojite palac i kažiprst pa povucite ruku gore ili dolje.
+Za upravljanje pokazivačem pomičite otvoreni dlan unutar označene zone od vrha glave do struka; kamera je ponovno određuje približno svake sekunde. Zona zadržava isti omjer širine i visine kao kadar kamere. Njezin gornji rub odgovara vrhu sučelja, a donji rub dnu sučelja. Zadržite zatvorenu šaku kratko kako biste kliknuli kontrolu ispod pokazivača. Lijevo/desno pokazivanje mijenja djelo. Za otvaranje ili zatvaranje informacija držite oba dlana okrenuta prema kameri te ih spojite ili razmaknite. Za pomicanje izložbi ili dugog teksta informacija spojite palac i kažiprst pa povucite ruku gore ili dolje.
 
 ## Tehnologije i mreža
 
 - Statički HTML, CSS i JavaScript moduli, bez backenda.
-- MediaPipe Hand Landmarker, model praćenja s 21 točkom šake.
-- MediaPipe paket (`@mediapipe/tasks-vision@1.2.3`) učitava se s jsDelivr CDN-a **tek nakon uključivanja kamere**. Model se preuzima sa službenog Google MediaPipe repozitorija.
+- MediaPipe Hand Landmarker za praćenje 21 točke šake i Pose Landmarker za određivanje zone od glave do struka.
+- MediaPipe paket (`@mediapipe/tasks-vision@1.2.3`) učitava se s jsDelivr CDN-a **tek nakon uključivanja kamere**. Modeli šake i tijela preuzimaju se sa službenog Google MediaPipe repozitorija.
 - Obrada video-kadrova odvija se na uređaju. Aplikacija ne sprema snimke i ne šalje video serveru.
 - Googleov MediaPipe runtime može zasebno prikupljati tehničke metrike u skladu s vlastitim pravilima. Za javnu muzejsko instalaciju potrebno je pregledati pravila pružatelja i obavijest o privatnosti.
 - Reprodukcije 40 javnodomenskih djela i naslovne slike izložbi učitavaju se s Wikimedia Commons. **Za reprodukcije je potrebna internetska veza.** Ako nije dostupna, jasno označene lokalne demo ilustracije ostaju na ekranu umjesto reprodukcija.
@@ -52,7 +52,7 @@ Za upravljanje pokazivačem podignite otvoreni dlan i pomičite ga po kadru. Zad
 1. Koristite kameru barem 720p, po mogućnosti 1080p, usmjerenu prema posjetitelju.
 2. Osvijetlite ruku bez jakog pozadinskog svjetla.
 3. Stanite ispred ekrana tako da kamera jasno vidi cijelu šaku.
-4. Podignite ruku u gornji dio kadra; geste se ne aktiviraju dok je dlan niže od približno 62 % visine slike.
+4. Stanite tako da kamera vidi glavu i struk; pričekajte da se u pregledu kamere prikaže zona detekcije. Pomaknite ruku unutar zone.
 5. Na početnom zaslonu odaberite izložbu pokazivačem i zatvorenom šakom.
 6. Usmjerite kažiprst ulijevo za prethodno djelo ili udesno za sljedeće.
 7. Pomičite otvoreni dlan za upravljanje pokazivačem; zatvorite šaku da aktivirate označenu kontrolu.
@@ -68,7 +68,8 @@ Pouzdanost na 2 m ovisi o optici, vidnom polju, rasvjeti i uređaju. Rad s konkr
 - `src/styles.css` - vizualni identitet, responsive izgled i animacije
 - `src/main.js` - stanje aplikacije i korisničke akcije
 - `src/gesture.js` - klasifikacija pokazivanja, otvorenog dlana, šake i pinch geste
-- `src/camera.js` - kamera i MediaPipe
+- `src/camera.js` - kamera, MediaPipe i periodično određivanje zone tijela
+- `src/detection-zone.js` - izračun i mapiranje dinamične zone detekcije
 - `src/effects.js` - vizualni puls, smjerni tragovi
 - `src/artworks.js` - 40 umjetničkih djela (10 po izložbi), naslovne reprodukcije i izvori
 - `assets/` - generičke offline demo ilustracije za jednostavni lokalni server
