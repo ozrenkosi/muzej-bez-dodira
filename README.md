@@ -1,6 +1,6 @@
 # Muzej bez dodira
 
-Interaktivna web-galerija u kojoj posjetitelji pokretima ruku pregledavaju izložbu. Sučelje je na hrvatskom jeziku i osmišljeno za prikaz na Full HD ili 4K zaslonu s udaljenosti od oko 2 metra.
+Interaktivna web-galerija u kojoj posjetitelji muzeja pokretima ruku pregledavaju izložbu. Sučelje je na hrvatskom jeziku i osmišljeno za prikaz na Full HD ili 4K zaslonu s udaljenosti od oko 2 metra.
 
 ## Demo
 
