@@ -4,7 +4,7 @@ Interaktivna web-galerija u kojoj posjetitelji pokretima ruku pregledavaju izlo�
 
 ## Demo
 
-[Otvori galeriju na GitHub Pagesu](https://ozrenkosi.github.io/muzej-bez-dodira/)
+[ozrenkosi.github.io/muzej-bez-dodira/](https://ozrenkosi.github.io/muzej-bez-dodira/)
 
 Na po훾etnom zaslonu mo탑ete odabrati jednu od 훾etiriju izlo탑bi ili otvoriti **Pregledajte sva djela** i razgledati sva 42 djela.
 
