@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12130f" />
+    <meta
+      name="description"
+      content="Muzej bez dodira - muzejska galerija kojom upravljate pokretima ruke."
+    />
+    <title>Muzej bez dodira | Interaktivna galerija</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="museum home-view" tabindex="-1">
+      <div class="ambient" id="ambient" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-name">MUZEJ <span>BEZ DODIRA</span></div>
+        </div>
+        <div id="sensorStatus" role="status">Pokretanje</div>
+        <div class="top-actions">
+          <button id="guideButton" type="button" aria-label="Upute za korištenje" hidden>
+            Upute
+          </button>
+          <button id="modeButton" class="camera-button" type="button" hidden>UKLJUČI KAMERU</button>
+          <button
+            id="fullscreenButton"
+            class="icon-button"
+            type="button"
+            aria-label="Prikaz preko cijelog zaslona"
+            title="Cijeli zaslon"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="homeScreen" class="home-screen" aria-labelledby="homeHeading">
+        <div class="home-content">
+          <div class="home-eyebrow">DOBRODOŠLI U MUZEJ BEZ DODIRA</div>
+          <h1 id="homeHeading">Odaberite<br /><em>izložbu.</em></h1>
+          <p class="home-intro">
+            Istražite umjetnost kroz odabrane zbirke. Podignite otvoreni dlan za pomicanje
+            pokazivača, a zatvorite šaku za odabir.
+          </p>
+          <aside class="home-gesture-guide" aria-label="Kratke upute za upravljanje gestama">
+            <div class="home-gesture-guide-title">UPUTE ZA KORIŠTENJE</div>
+            <div class="home-gesture-guide-grid">
+              <p>
+                <span aria-hidden="true">👈 👉</span><strong>LISTANJE DJELA</strong
+                ><small>Pokažite lijevo ili desno za promjenu djela</small>
+              </p>
+              <p>
+                <span aria-hidden="true">✋</span><strong>POMAKNI POKAZIVAČ</strong
+                ><small>Otvoreni dlan: pomaknite pokazivač</small>
+              </p>
+              <p>
+                <span aria-hidden="true">✊</span><strong>ODABERI</strong
+                ><small>Zatvorena šaka: odaberite gumb</small>
+              </p>
+              <p>
+                <span class="open-gesture" aria-hidden="true"><b>✋</b><i>←→</i><b>✋</b></span
+                ><strong>OTVORI INFO</strong
+                ><small>Dlanove kratko držite zajedno pa ih razmaknite</small>
+              </p>
+              <p>
+                <span class="close-gesture" aria-hidden="true"><i>→</i><b>✋✋</b><i>←</i></span
+                ><strong>ZATVORI INFO</strong><small>Držite dlanove razmaknute pa ih spojite</small>
+              </p>
+              <p>
+                <span aria-hidden="true">🤏</span><strong>POMAKNI SADRŽAJ</strong
+                ><small>Pinch: palac i kažiprst spojeni, povucite za pomicanje</small>
+              </p>
+            </div>
+          </aside>
+          <div id="exhibitionGrid" class="exhibition-grid" aria-label="Izložbe"></div>
+          <button id="allWorksButton" class="all-works-button" type="button">
+            PREGLEDAJTE SVA DJELA <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery" aria-label="Galerija umjetničkih djela" hidden>
+        <div class="art-stage">
+          <div class="art-halo" aria-hidden="true"></div>
+          <div id="artViewport" class="art-viewport" aria-live="polite" aria-atomic="true">
+            <div class="art-pane active" id="artPaneA">
+              <img id="artImageA" alt="" /><span class="image-fallback-mark" id="fallbackA"
+                >DEMO ILUSTRACIJA</span
+              >
+            </div>
+            <div class="art-pane" id="artPaneB">
+              <img id="artImageB" alt="" /><span class="image-fallback-mark" id="fallbackB"
+                >DEMO ILUSTRACIJA</span
+              >
+            </div>
+          </div>
+
+          <div class="work-index" id="workIndex"></div>
+          <button id="collectionsButton" class="collections-button" type="button">← IZLOŽBE</button>
+          <div class="nav-controls" aria-label="Navigacija slikama">
+            <button
+              class="nav-button"
+              id="prevButton"
+              type="button"
+              aria-label="Prethodno umjetničko djelo"
+              title="Prethodno djelo"
+            >
+              <svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+            </button>
+            <button
+              class="nav-button"
+              id="nextButton"
+              type="button"
+              aria-label="Sljedeće umjetničko djelo"
+              title="Sljedeće djelo"
+            >
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+            </button>
+            <button
+              class="nav-button"
+              id="infoButton"
+              aria-controls="infoPanel"
+              aria-expanded="false"
+              aria-label="Informacije o djelu"
+            >
+              ⓘ <span>Informacije</span>
+            </button>
+          </div>
+          <aside class="gesture-guide" aria-label="Upute za upravljanje gestama">
+            <div class="gesture-guide-title">UPUTE ZA KORIŠTENJE</div>
+            <p>
+              <span aria-hidden="true">👈 👉</span
+              ><span>Pokažite lijevo ili desno za promjenu djela</span>
+            </p>
+            <p><span aria-hidden="true">✋</span><span>Otvoreni dlan: pomaknite pokazivač</span></p>
+            <p><span aria-hidden="true">✊</span><span>Zatvorena šaka: odaberite gumb</span></p>
+            <p>
+              <span class="gesture-guide-icon gesture-guide-open" aria-hidden="true"
+                ><b>✋</b><i>←→</i><b>✋</b></span
+              ><span>Dlanove kratko držite zajedno pa ih razmaknite</span>
+            </p>
+            <p>
+              <span class="gesture-guide-icon gesture-guide-close" aria-hidden="true"
+                ><i>→</i><b>✋✋</b><i>←</i></span
+              ><span>Držite dlanove razmaknute pa ih spojite</span>
+            </p>
+            <p>
+              <span aria-hidden="true">🤏</span
+              ><span>Pinch: palac i kažiprst spojeni, povucite za pomicanje</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <footer id="galleryFooter" class="footer" hidden>
+        <div class="work-meta" aria-live="polite">
+          <div class="meta-kicker" id="workKicker">
+            POSTIMPRESIONIZAM <span class="tiny-square"></span> 1889.
+          </div>
+          <h2 class="work-title" id="workTitle">Spavaća soba</h2>
+          <div class="work-artist" id="workArtist">
+            Vincent van Gogh <span>·</span> Art Institute of Chicago
+          </div>
+        </div>
+      </footer>
+
+      <div id="cameraPreview" class="camera-preview" aria-label="Pregled kamere i prepoznate geste">
+        <video id="cameraVideo" autoplay playsinline muted aria-hidden="true"></video>
+        <canvas id="handHighlight" aria-hidden="true"></canvas>
+      </div>
+      <div id="trackingCursor" class="tracking-cursor" aria-hidden="true">
+        <div class="cursor-rim"></div>
+        <div class="cursor-core"></div>
+        <div id="cursorLabel" class="cursor-label">RUKA PREPOZNATA</div>
+      </div>
+      <canvas id="fxCanvas" aria-hidden="true"></canvas>
+      <div class="feedback-message" id="feedbackMessage" role="status" aria-live="polite">
+        <span id="feedbackIcon">✓</span><span id="feedbackText">Gesta prepoznata</span>
+      </div>
+
+      <div id="idleOverlay" class="idle-overlay" aria-hidden="true" tabindex="-1">
+        <div class="idle-mark">✋</div>
+        <div class="idle-label">POKRET POKREĆE UMJETNOST</div>
+        <h2>Podignite ruku<br /><em>i istražite.</em></h2>
+        <p>Pomaknite dlan ili dodirnite zaslon.</p>
+      </div>
+
+      <aside
+        inert
+        id="infoPanel"
+        class="info-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="infoHeading"
+        aria-hidden="true"
+      >
+        <div class="panel-header">
+          <span>POGLED IZA SLIKE</span
+          ><button
+            id="closeInfoButton"
+            class="panel-close"
+            type="button"
+            aria-label="Zatvori informacije"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="panel-inner" tabindex="0">
+          <div class="panel-kicker" id="infoStyle">POSTIMPRESIONIZAM</div>
+          <h2 id="infoHeading">Spavaća soba</h2>
+          <em id="infoOriginal"></em>
+          <div id="infoArtist" class="panel-author">Vincent van Gogh · 1889.</div>
+          <div class="panel-rule"></div>
+          <p id="infoDescription" class="panel-description"></p>
+          <section class="visual-description" aria-labelledby="visualDescriptionHeading">
+            <h3 id="visualDescriptionHeading">OPIS SLIKE</h3>
+            <p id="infoVisualDescription"></p>
+          </section>
+          <div class="panel-facts">
+            <span>ZBIRKA</span><strong id="infoMuseum">Art Institute of Chicago</strong>
+          </div>
+          <a id="infoSource" href="#" target="_blank" rel="noopener noreferrer" class="source-link"
+            >IZVOR REPRODUKCIJE ↗</a
+          >
+        </div>
+        <button id="continueButton" class="panel-continue" type="button">
+          NASTAVI RAZGLEDAVANJE <span aria-hidden="true">→</span>
+        </button>
+        <div class="panel-hint">
+          <span class="gesture-guide-icon gesture-guide-close" aria-hidden="true"
+            ><i>→</i><b>✋✋</b><i>←</i></span
+          >
+          ZATVORI INFO · ✋ POMAKNITE · ✊ ODABERITE
+        </div>
+      </aside>
+
+      <div id="appNotice" class="app-notice" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
